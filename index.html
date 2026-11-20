@@ -2,32 +2,49 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FS EVENT GENERATOR</title>
-<meta name="theme-color" content="#1b1b1f"><link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/icon.svg"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#021a6e"><link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e9eaec;--card:#fff;--ink:#1b1b1f;--mut:#80838a;--line:#e3e4e7;--acc:#ff6b35;--soft:#f4f5f6;--ok:#1f9d63;--bad:#d64545}
+:root{--bg:#0a0a0c;--soft:#0a0a0c;--card:#17171b;--card2:#222227;--ink:#f5f5f7;--on:#0a0a0c;--mut:#8d8d97;--line:#2a2a30;--acc:#5b8cff;--ok:#34c58a;--bad:#ff5d6c;--warn:#ffb347}
+[data-theme=light]{--bg:#eceef2;--soft:#eceef2;--card:#fff;--card2:#f2f3f6;--ink:#16161a;--on:#fff;--mut:#7b7f88;--line:#e2e4e9}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 'Plus Jakarta Sans',system-ui,sans-serif}
-#app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--soft);position:relative;padding:calc(env(safe-area-inset-top) + 16px) 16px 120px}
-h1{font-size:22px;margin:4px 0 2px}h2{font-size:17px;margin:18px 0 10px}.mut{color:var(--mut);font-size:12px}
-.card{background:var(--card);border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px #0001}
-.row{display:flex;gap:8px;align-items:center}.sp{justify-content:space-between}.g{flex:1}
-.btn{border:0;background:var(--ink);color:#fff;border-radius:99px;padding:11px 18px;font:700 13px inherit;font-family:inherit;cursor:pointer}
-.btn.l{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.r{background:#fbe9e9;color:var(--bad)}.btn.s{padding:7px 12px;font-size:12px}.btn.w{width:100%}
-.chip{display:inline-block;padding:6px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:12px;margin:0 6px 6px 0;font-weight:500}
-.chip.on{background:var(--ink);color:#fff}.b{font-size:11px;padding:3px 9px;border-radius:99px;font-weight:700}.b.ok{background:#e1f5ec;color:var(--ok)}.b.no{background:#fbe9e9;color:var(--bad)}.b.run{background:#fff0e8;color:var(--acc)}
-label{display:block;font-size:12px;font-weight:700;margin:12px 0 5px}
-input,select,textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;font:inherit}textarea{min-height:84px}
-.nav{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 14px);left:50%;transform:translateX(-50%);width:min(448px,calc(100% - 32px));background:var(--ink);border-radius:99px;display:flex;justify-content:space-around;padding:8px}
-.nav button{width:52px;height:52px;border-radius:50%;border:0;background:none;color:#fff;font-size:20px}.nav button.on{background:#fff;color:var(--ink)}
-.sheet{position:fixed;inset:0;background:#0007;z-index:20;display:flex;align-items:flex-end;justify-content:center;animation:f .2s}
-.win{background:var(--soft);width:100%;max-width:480px;max-height:94vh;overflow:auto;border-radius:28px 28px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 20px);animation:u .25s}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 'Plus Jakarta Sans',system-ui,sans-serif}
+#app{max-width:480px;margin:0 auto;min-height:100vh;padding:calc(env(safe-area-inset-top) + 18px) 18px 130px}
+@media(min-width:520px){body{background:#000}[data-theme=light] body{background:#d5d8de}#app{background:var(--bg);box-shadow:0 0 0 1px var(--line)}}
+h1{font-size:22px;margin:2px 0;letter-spacing:-.3px}h2{font-size:17px;margin:24px 0 12px;display:flex;justify-content:space-between;align-items:center}.mut{color:var(--mut);font-size:12px}
+.card{background:var(--card);border-radius:24px;padding:16px;margin-bottom:12px;border:1px solid var(--line)}
+.row{display:flex;gap:10px;align-items:center}.sp{justify-content:space-between}.g{flex:1;min-width:0}
+.btn{border:0;background:var(--ink);color:var(--on);border-radius:99px;padding:12px 20px;font:700 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.btn.l{background:var(--card2);color:var(--ink);border:1px solid var(--line)}.btn.r{background:#ff5d6c22;color:var(--bad)}.btn.s{padding:8px 14px;font-size:12px}.btn.w{width:100%}
+.chip{display:inline-block;padding:8px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:12px;margin:0 8px 8px 0;font-weight:600;color:var(--mut);cursor:pointer;white-space:nowrap}.chip.on{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.b{font-size:11px;padding:4px 10px;border-radius:99px;font-weight:700;white-space:nowrap}.b.ok{background:#34c58a22;color:var(--ok)}.b.no{background:#ff5d6c22;color:var(--bad)}.b.run{background:#ffb34722;color:var(--warn)}
+label{display:block;font-size:12px;font-weight:700;margin:14px 0 6px;color:var(--mut)}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:16px;padding:13px 15px;font:inherit;outline:0}input:focus,select:focus,textarea:focus{border-color:var(--acc)}textarea{min-height:88px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}input[type=file]{padding:10px;font-size:12px}
+.nav{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 14px);left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 36px));background:var(--card);border:1px solid var(--line);border-radius:99px;display:flex;justify-content:space-around;padding:8px;box-shadow:0 12px 40px #0008;z-index:10}
+.nav button{width:52px;height:52px;border-radius:50%;border:0;background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer}.nav button.on{background:var(--ink);color:var(--on)}
+.av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#2f5bff,#b24bff);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}.av.big{width:84px;height:84px;font-size:28px;margin:0 auto}
+.ib{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;position:relative;cursor:pointer;flex:none}.dot{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--bad);color:#fff;font:700 10px/18px sans-serif;text-align:center;text-decoration:none}
+.hero{border-radius:28px;padding:22px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,#2a4fe0,#6a4bff 55%,#a84bff);margin-bottom:6px}.hero:after{content:"";position:absolute;right:-60px;top:-80px;width:220px;height:220px;border-radius:50%;background:#fff2}
+.hero .mut2{opacity:.8;font-size:12px}.hero .big{font-size:32px;font-weight:800;letter-spacing:-1px;margin-top:2px}.hero h1{font-size:24px}.hero *{position:relative;z-index:1}
+.add{background:none;border:0;color:#fff;font:600 11px 'Plus Jakarta Sans',sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}.add i{width:46px;height:46px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center}
+.it{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;margin-bottom:10px;cursor:pointer}.it b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{width:44px;height:44px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;background:var(--card2)}.ic.okc{background:var(--ok)}
+.scr{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px}.scr::-webkit-scrollbar{display:none}
+.ec{min-width:236px;scroll-snap-align:start;border-radius:26px;padding:18px;color:#fff;cursor:pointer;position:relative;overflow:hidden}.ec b{font-size:17px;display:block;margin:30px 0 4px}.ec .b{background:#0004;color:#fff}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stat div{background:var(--card2);border-radius:16px;padding:10px 6px;text-align:center}.stat b{display:block;font-size:15px}.stat span{font-size:10px;color:var(--mut)}
+.don{display:flex;align-items:center;gap:14px}.lg{font-size:12px;flex:1}.lg div{margin:7px 0;display:flex;align-items:center}.lg b{margin-left:auto}.lg i{width:9px;height:9px;border-radius:50%;margin-right:8px;flex:none}
+.seg{display:flex;background:var(--card2);padding:4px;border-radius:99px}.seg button{flex:1;border:0;background:none;color:var(--mut);padding:9px;border-radius:99px;font:700 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer}.seg button.on{background:var(--ink);color:var(--on)}
+.sw{width:48px;height:28px;border-radius:99px;background:var(--card2);border:1px solid var(--line);position:relative;cursor:pointer;flex:none}.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--mut);transition:.2s}.sw.on{background:var(--acc)}.sw.on:after{left:23px;background:#fff}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal .dn{font-size:11px;color:var(--mut);padding:6px 0}.cal button{aspect-ratio:1;border:0;background:none;color:var(--ink);border-radius:14px;position:relative;font:600 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}.cal button.td{box-shadow:inset 0 0 0 1.5px var(--acc)}.cal button.sel{background:var(--ink);color:var(--on)}.cal button.hl{color:var(--bad)}.cal button i{position:absolute;bottom:5px;left:50%;margin-left:-2.5px;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+.sheet{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:flex-end;justify-content:center;animation:f .2s}
+.win{background:var(--bg);width:100%;max-width:480px;max-height:94vh;overflow:auto;border-radius:30px 30px 0 0;border-top:1px solid var(--line);padding:18px 18px calc(env(safe-area-inset-bottom) + 22px);animation:u .25s}
 @keyframes u{from{transform:translateY(40px)}}@keyframes f{from{opacity:0}}
-.steps{display:flex;gap:5px;margin:10px 0}.steps i{flex:1;height:5px;border-radius:9px;background:var(--line)}.steps i.on{background:var(--ink)}
-.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.stat div{background:var(--soft);border-radius:14px;padding:8px;text-align:center}.stat b{display:block;font-size:15px}
-.logo{display:flex;align-items:center;gap:10px}.logo img{width:44px;height:44px;border-radius:12px}
+.steps{display:flex;gap:5px;margin:10px 0}.steps i{flex:1;height:5px;border-radius:9px;background:var(--line)}.steps i.on{background:var(--acc)}
+.auth{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:44px}.auth h1{margin-top:18px}
+.scroll{max-height:240px;overflow:auto}
 #printArea{display:none}.hide{display:none}
 .paper{width:196mm;font:7.5pt/1.16 Arial,sans-serif;color:#111;transform-origin:top left}.paper h1{text-align:center;font-size:13pt;margin:0 0 4px}.paper table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:7.4pt}.paper td,.paper th{border:1px solid #333;padding:2px 3px;vertical-align:top;overflow-wrap:anywhere}.paper th{background:#e9edf3}.paper .no{width:5%;text-align:center}.paper .sg td{border:0;text-align:center}.paper .sg .sl{height:42px}
 .memo{box-sizing:border-box;width:196mm;height:281mm;padding:12mm;overflow:hidden;background:#fff;color:#111;font:10pt/1.3 Arial,sans-serif}.memo h1{text-align:center;font-size:12pt}.memo .dr{display:grid;grid-template-columns:150px 14px 1fr}.memo .sh,.memo .sn{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:10px}.memo .sp2{height:65px}
@@ -53,12 +70,12 @@ const toast=m=>alert(m);
 
 /* ---------- AUTH ---------- */
 sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT'||!s)authView();else if(ev==='SIGNED_IN'||ev==='INITIAL_SESSION')setTimeout(boot,0)});
-function authView(reg){$('#app').innerHTML=`<div class="logo" style="margin:30px 0 6px"><img src="icons/icon.svg"><div><h1>FS EVENT GENERATOR</h1><div class="mut">Event rapi, proposal cepat, performa terpantau.</div></div></div>
-<div class="card" style="margin-top:24px"><h2 style="margin-top:0">${reg?'Buat akun':'Masuk'}</h2>
+function authView(reg){$('#app').innerHTML=`<div class="auth"><img src="icons/icon-512.png" width="92" height="92" style="border-radius:26px;box-shadow:0 16px 48px #5b8cff55"><h1>FS EVENT GENERATOR</h1><div class="mut">Dari ide event sampai laporan ROAS — satu aplikasi.</div>
+<div class="card" style="width:100%;margin-top:28px;text-align:left"><h2 style="margin-top:0">${reg?'Buat akun':'Masuk'}</h2>
 ${reg?`<label>Nama lengkap</label><input id="an"><label>Jabatan</label><input id="aj" value="Local Marketing">`:''}
 <label>Email</label><input id="ae" type="email"><label>Password</label><input id="ap" type="password">
-<button class="btn w" style="margin-top:16px" onclick="doAuth(${!!reg})">${reg?'Daftar':'Masuk'}</button>
-<p class="mut" style="text-align:center"><a href="#" onclick="authView(${!reg});return false">${reg?'Sudah punya akun? Masuk':'Belum punya akun? Daftar'}</a></p></div>`}
+<button class="btn w" style="margin-top:18px" onclick="doAuth(${!!reg})">${reg?'Daftar':'Masuk'}</button>
+<p class="mut" style="text-align:center"><a href="#" style="color:var(--acc)" onclick="authView(${!reg});return false">${reg?'Sudah punya akun? Masuk':'Belum punya akun? Daftar'}</a></p></div></div>`}
 async function doAuth(reg){const email=$('#ae').value.trim(),password=$('#ap').value;let r;
  if(reg){const name=$('#an').value.trim();if(!name)return toast('Nama wajib diisi');r=await sb.auth.signUp({email,password,options:{data:{name,position:$('#aj').value.trim()||'Local Marketing'}}});if(!r.error&&!r.data.session)toast('Akun dibuat. Cek email untuk konfirmasi, lalu masuk.')}
  else r=await sb.auth.signInWithPassword({email,password});
@@ -66,45 +83,106 @@ async function doAuth(reg){const email=$('#ae').value.trim(),password=$('#ap').v
 async function boot(){try{const{data:{user}}=await sb.auth.getUser();if(!user)return authView();
  let r=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();prof=r.data;
  if(!prof){const m=user.user_metadata||{},ins=await sb.from('profiles').insert({id:user.id,name:m.name||(user.email||'user').split('@')[0],position:m.position||'Local Marketing'}).select().single();prof=ins.data;if(!prof)throw new Error('Profil tidak ditemukan dan gagal dibuat: '+(ins.error?.message||r.error?.message||'tidak diketahui'))}
- await loadAll();render()}catch(e){errView(e)}}
+ uEmail=user.email||'';applyTheme();await loadAll();render();autoHol()}catch(e){errView(e)}}
 function errView(e){$('#app').innerHTML=`<div class="card" style="margin-top:40px"><h2 style="margin-top:0">Terjadi kendala</h2><p>${esc(e.message||e)}</p><p class="mut">Kirim pesan ini ke admin/pengembang.</p><button class="btn w" onclick="location.reload()">Coba lagi</button><button class="btn l w" style="margin-top:8px" onclick="sb.auth.signOut().then(()=>location.reload())">Keluar</button></div>`}
-async function loadAll(){const[e,p,m,s,h]=await Promise.all([sb.from('events').select('*,profiles(name)').order('event_date'),sb.from('proposals').select('*'),sb.from('memos').select('*'),sb.from('stores').select('*').order('name'),sb.from('holidays').select('*').order('date')]);HOLL=h.data||[];HOL=new Set(HOLL.map(x=>x.date));
+async function loadAll(){const[e,p,m,s,h]=await Promise.all([sb.from('events').select('*,profiles(name)').order('event_date'),sb.from('proposals').select('*'),sb.from('memos').select('*'),sb.from('stores').select('*').order('name'),sb.from('holidays').select('*').order('date')]);HOLL=h.data||[];HOL=new Set(HOLL.map(x=>x.date));HOLN=Object.fromEntries(HOLL.map(x=>[x.date,x.name]));
  events=e.data||[];props=Object.fromEntries((p.data||[]).map(x=>[x.event_id,x]));memos=Object.fromEntries((m.data||[]).map(x=>[x.event_id,x]));stores=s.data||[];
  if(prof.role==='admin')users=(await sb.from('profiles').select('*').order('created_at')).data||[]}
 
+/* ---------- UI HELPERS ---------- */
+let q='',flt='all',smonth=today().slice(0,7),sday=null,uEmail='',HOLN={},owner='all';
+const IC={home:'<path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/>',list:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',right:'<path d="M9 6l6 6-6 6"/>',left:'<path d="M15 6l-6 6 6 6"/>',doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',check:'<path d="M5 12l5 5 9-10"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',moon:'<path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',out:'<path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/>',sync:'<path d="M20 11a8 8 0 0 0-14-4M4 5v4h4M4 13a8 8 0 0 0 14 4M20 19v-4h-4"/>'};
+const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return`linear-gradient(135deg,hsl(${h},72%,56%),hsl(${(h+45)%360},70%,42%))`};
+const shortStore=s=>String(s||'-').replace(/^hokben\s*/i,'');
+const dshort=s=>{if(!s)return'-';const d=new Date(s+'T12:00:00');return`${d.getDate()} ${MN[d.getMonth()].slice(0,3)} ${d.getFullYear()}`};
+const short=n=>{n=+n||0;return n>=1e9?'Rp '+x2(n/1e9)+' M':n>=1e6?'Rp '+x2(n/1e6)+' jt':money(n)};
+const ini=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const av=(n,c='')=>`<div class="av ${c}">${esc(ini(n))}</div>`;
+const hdr=(t,sub,right='')=>`<div class="row sp" style="margin-bottom:16px"><div><h1>${t}</h1>${sub?`<div class="mut">${sub}</div>`:''}</div>${right}</div>`;
+const applyTheme=()=>{try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}};applyTheme();
+const isDark=()=>(document.documentElement.dataset.theme||'dark')==='dark';
+function toggleTheme(){try{localStorage.setItem('theme',isDark()?'light':'dark')}catch(e){}applyTheme();render()}
+function donut(parts,center,sub){const T=parts.reduce((a,p)=>a+p.v,0)||1,R=52,C=2*Math.PI*R;let off=0;
+ const arcs=parts.filter(p=>p.v).map(p=>{const l=p.v/T*C,t=`<circle r="${R}" cx="70" cy="70" fill="none" stroke="${p.c}" stroke-width="16" stroke-dasharray="${Math.max(l-4,1)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)" stroke-linecap="round"/>`;off+=l;return t}).join('');
+ return`<div class="don"><svg viewBox="0 0 140 140" width="150" height="150"><circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--card2)" stroke-width="16"/>${arcs}<text x="70" y="70" text-anchor="middle" fill="var(--ink)" font-size="24" font-weight="800">${center}</text><text x="70" y="88" text-anchor="middle" fill="var(--mut)" font-size="10">${sub}</text></svg><div class="lg">${parts.map(p=>`<div><i style="background:${p.c}"></i>${p.l}<b>${p.v}</b></div>`).join('')}</div></div>`}
+const stOf=e=>props[e.id]&&memos[e.id]?['ok','Lengkap']:!props[e.id]?['no','Tanpa proposal']:['run','Tanpa memo'];
+const evRow=e=>{const c=calc(e),st=stOf(e);return`<div class="it" onclick="evDetail('${e.id}')"><div class="ic" style="background:${hue(e.name)}">${esc((e.name||'?').slice(0,2).toUpperCase())}</div><div class="g"><b>${esc(e.name)}</b><div class="mut">${esc(shortStore(e.store))} · ${dshort(e.event_date)}${prof.role==='admin'&&e.profiles?' · '+esc(e.profiles.name):''}</div></div><div style="text-align:right">${c.ar!=null?`<b>${x2(c.ar)}x</b><div class="mut">ROAS</div>`:`<span class="b ${st[0]}">${st[1]}</span>`}</div></div>`};
+const todos=()=>events.filter(e=>e.event_date&&e.event_date>=today()&&(!props[e.id]||!memos[e.id])&&(new Date(e.event_date)-new Date(today()))/864e5<=14).map(e=>({e,t:!props[e.id]?'Proposal belum dibuat':'Memo belum dibuat'}));
+function notif(){const t=todos();sheet(`${hdr('Perlu tindakan','Event ≤14 hari yang dokumennya belum lengkap')}${t.map(x=>`<div class="it" onclick="evDetail('${x.e.id}')"><div class="ic" style="background:var(--warn)">!</div><div class="g"><b>${esc(x.e.name)}</b><div class="mut">${x.t} · ${dshort(x.e.event_date)}</div></div>${ic('right')}</div>`).join('')||'<div class="card mut">Semua event terdekat sudah lengkap 🎉</div>'}`)}
+
 /* ---------- SCREENS ---------- */
-const NAV=[['home','⌂'],['events','▤'],['sched','◷'],['me','☺']];
-function render(){const t={home,events:evScreen,sched,me}[tab]();
- $('#app').innerHTML=t+`<div class="nav">${NAV.map(([k,i])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${i}</button>`).join('')}</div>`}
-const badge=(ok,l)=>`<span class="b ${ok?'ok':'no'}">${l} ${ok?'✓':'belum'}</span>`;
-function evCard(e){const c=calc(e),run=e.event_date<=today()&&(e.end_date||e.event_date)>=today();
- return`<div class="card"><div class="row sp"><b>${esc(e.name)}</b>${run?'<span class="b run">Berjalan</span>':''}</div>
- <div class="mut">${esc(e.store||'-')} · ${dfmt(e.event_date)}${prof.role==='admin'?' · '+esc(e.profiles?.name||''):''}</div>
- <div class="row" style="margin:8px 0">${badge(props[e.id],'Proposal')}${badge(memos[e.id],'Memo')}</div>
- <div class="stat"><div><span class="mut">ROAS target</span><b>${x2(c.tr)}x</b></div><div><span class="mut">ROAS aktual</span><b>${x2(c.ar)}${c.ar!=null?'x':''}</b></div><div><span class="mut">CR aktual</span><b>${x2(c.ac)}${c.ac!=null?'%':''}</b></div></div>
- <div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn s" onclick="wiz('p','${e.id}')">Proposal</button><button class="btn s" onclick="wiz('m','${e.id}')">Memo</button><button class="btn s l" onclick="actual('${e.id}')">Actual</button><button class="btn s l" onclick="printDoc('${e.id}',1,1)">PDF</button><button class="btn s r" onclick="delEv('${e.id}')">Hapus</button></div></div>`}
-function home(){const mine=events,np=mine.filter(e=>!props[e.id]).length,nm=mine.filter(e=>!memos[e.id]).length,nxt=mine.filter(e=>e.event_date>=today()).slice(0,3);
- return`<div class="row sp"><div><h1>Halo, ${esc(prof.name)}</h1><div class="mut">${esc(prof.position)} · FS EVENT GENERATOR</div></div><img src="icons/icon.svg" width="44" style="border-radius:12px"></div>
- <button class="btn w" style="margin:16px 0" onclick="newEv()">+ Event baru</button>
- <div class="stat"><div><b>${mine.length}</b><span class="mut">Event</span></div><div><b>${np}</b><span class="mut">Tanpa proposal</span></div><div><b>${nm}</b><span class="mut">Tanpa memo</span></div></div>
- <h2>Event terdekat</h2>${nxt.map(evCard).join('')||'<div class="mut">Belum ada event mendatang.</div>'}`}
-function evScreen(){const [y,m]=month.split('-'),list=events.filter(e=>(e.event_date||'').startsWith(month));
- return`<h1>Event bulanan</h1><div class="row" style="margin:10px 0"><input type="month" value="${month}" onchange="month=this.value;render()"><button class="btn" onclick="newEv()">+</button></div>
- <div class="mut" style="margin-bottom:10px">${MN[+m-1]} ${y}: ${list.length} event · ${list.filter(e=>props[e.id]&&memos[e.id]).length} lengkap (proposal+memo)</div>${list.map(evCard).join('')||'<div class="card mut">Tidak ada event di bulan ini.</div>'}`}
-function sched(){const run=events.filter(e=>e.event_date<=today()&&(e.end_date||e.event_date)>=today()),up=events.filter(e=>e.event_date>today());
- const it=e=>`<div class="card"><b>${esc(e.name)}</b><div class="mut">${dfmt(e.event_date)}${e.end_date&&e.end_date!==e.event_date?' – '+dfmt(e.end_date):''}<br>${esc(e.store||'')} ${esc(e.venue||'')}</div></div>`;
- return`<h1>Jadwal event</h1><h2>Sedang berjalan</h2>${run.map(it).join('')||'<div class="mut">Tidak ada.</div>'}<h2>Akan datang</h2>${up.map(it).join('')||'<div class="mut">Tidak ada.</div>'}`}
-function me(){let a='';
- if(prof.role==='admin')a=`<h2>Admin</h2><div class="card"><b>Pengguna (${users.length})</b>${users.map(u=>`<div class="row sp" style="margin-top:8px"><div>${esc(u.name)}<div class="mut">${esc(u.position)} · ${events.filter(e=>e.user_id===u.id).length} event</div></div><button class="btn s l" onclick="toggleRole('${u.id}','${u.role}')">${u.role}</button></div>`).join('')}</div>
- <div class="card"><b>Store (${stores.length})</b>${stores.map(s=>`<div class="row sp" style="margin-top:6px"><span>${esc(s.name)}</span><button class="btn s r" onclick="delStore(${s.id})">×</button></div>`).join('')}<button class="btn s w" style="margin-top:10px" onclick="addStore()">+ Store</button></div>
- <div class="card"><b>Libur nasional / cuti bersama (${HOLL.length})</b><div class="mut">Dipakai menghitung tanggal memo. Perbarui tiap tahun.</div>${HOLL.map(h=>`<div class="row sp" style="margin-top:6px"><span>${dfmt(h.date)}${h.name?' · '+esc(h.name):''}</span><button class="btn s r" onclick="delHol('${h.date}')">×</button></div>`).join('')}<button class="btn s w" style="margin-top:10px" onclick="addHol()">+ Tanggal libur</button></div><div class="card"><b>Ringkasan</b><div class="mut">${events.length} event · ${Object.keys(props).length} proposal · ${Object.keys(memos).length} memo</div></div>`;
- return`<h1>Profil</h1><div class="card"><label style="margin-top:0">Nama</label><input id="pn" value="${esc(prof.name)}"><label>Jabatan</label><input id="pj" value="${esc(prof.position)}"><button class="btn w" style="margin-top:14px" onclick="saveProf()">Simpan</button></div>${a}<button class="btn l w" onclick="sb.auth.signOut()">Keluar</button>`}
-async function saveProf(){await sb.from('profiles').update({name:$('#pn').value,position:$('#pj').value}).eq('id',prof.id);prof.name=$('#pn').value;prof.position=$('#pj').value;toast('Tersimpan');render()}
+function render(){const nav=[['home','home'],['events','list'],['sched','cal'],['me','user']];if(prof.role==='admin')nav.splice(3,0,['admin','shield']);
+ if(tab==='admin'&&prof.role!=='admin')tab='home';
+ $('#app').innerHTML={home,events:evScreen,sched,me,admin:adminScr}[tab]()+`<div class="nav">${nav.map(([k,i])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render();scrollTo(0,0)">${ic(i,22)}</button>`).join('')}</div>`;if(tab==='events')evList()}
+function home(){const ym=today().slice(0,7),M=events.filter(e=>(e.event_date||'').startsWith(ym)),act=M.reduce((a,e)=>a+(+e.actual_sales||0),0),done=M.filter(e=>e.actual_sales!=null),
+ full=M.filter(e=>props[e.id]&&memos[e.id]).length,noM=M.filter(e=>props[e.id]&&!memos[e.id]).length,noP=M.length-full-noM,td=todos(),up=events.filter(e=>e.event_date>=today()).slice(0,6),rec=[...events].sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||'')).slice(0,5),
+ dc=done.reduce((a,e)=>a+(e.compliment_qty||0)*COST,0),roas=dc?done.reduce((a,e)=>a+(+e.actual_sales),0)/dc:null;
+ return`<div class="row sp" style="margin-bottom:18px"><div class="row">${av(prof.name)}<div><div class="mut">Selamat datang,</div><b style="font-size:16px">${esc(prof.name)}</b></div></div><div class="row"><button class="ib" onclick="tab='events';render()">${ic('search')}</button><button class="ib" onclick="notif()">${ic('bell')}${td.length?`<u class="dot">${td.length}</u>`:''}</button></div></div>
+ <div class="hero"><div class="mut2">Actual sales · ${MN[+ym.slice(5)-1]}</div><div class="big">${money(act)}</div><div class="row sp" style="margin-top:16px"><div class="mut2">ROAS aktual <b>${roas==null?'-':x2(roas)+'x'}</b><br>${M.length} event bulan ini</div><button class="add" onclick="newEv()"><i>${ic('plus',22)}</i>Event baru</button></div></div>
+ <h2>Status dokumen</h2><div class="card">${donut([{l:'Lengkap',v:full,c:'#34c58a'},{l:'Tanpa memo',v:noM,c:'#ffb347'},{l:'Tanpa proposal',v:noP,c:'#ff5d6c'}],M.length,'event')}</div>
+ ${td.length?`<div class="it" onclick="notif()"><div class="ic" style="background:var(--warn)">${td.length}</div><div class="g"><b>Perlu tindakan</b><div class="mut">Dokumen event terdekat belum lengkap</div></div>${ic('right')}</div>`:''}
+ <h2>Event terdekat</h2>${up.length?`<div class="scr">${up.map(e=>{const st=stOf(e);return`<div class="ec" style="background:${hue(e.name)}" onclick="evDetail('${e.id}')"><span class="b">${st[1]}</span><b>${esc(e.name)}</b><div style="opacity:.85;font-size:12px">${esc(shortStore(e.store))}<br>${dshort(e.event_date)}</div></div>`}).join('')}</div>`:'<div class="card mut">Belum ada event mendatang.</div>'}
+ <h2>Aktivitas terbaru</h2>${rec.map(evRow).join('')||'<div class="card mut">Belum ada event. Tekan "Event baru".</div>'}`}
+function shiftM(d){const[y,m]=month.split('-').map(Number),n=new Date(y,m-1+d,1);month=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`;render()}
+function evScreen(){const[y,m]=month.split('-'),us=prof.role==='admin'?`<select onchange="owner=this.value;evList()" style="margin-bottom:10px"><option value="all">Semua pengguna</option>${users.map(u=>`<option value="${u.id}" ${owner===u.id?'selected':''}>${esc(u.name)}</option>`).join('')}</select>`:'';
+ return`${hdr('Event','Kelola proposal, memo & performa',`<button class="ib" onclick="newEv()">${ic('plus')}</button>`)}
+ <input placeholder="Cari nama event / store" value="${esc(q)}" oninput="q=this.value;evList()" style="margin-bottom:10px">${us}
+ <div class="row sp card" style="padding:8px 12px"><button class="ib" onclick="shiftM(-1)">${ic('left')}</button><b>${MN[+m-1]} ${y}</b><button class="ib" onclick="shiftM(1)">${ic('right')}</button></div>
+ <div style="margin:4px 0 8px;white-space:nowrap;overflow-x:auto">${[['all','Semua'],['np','Tanpa proposal'],['nm','Tanpa memo'],['ok','Lengkap'],['act','Sudah actual']].map(([k,l])=>`<span class="chip ${flt===k?'on':''}" onclick="flt='${k}';render()">${l}</span>`).join('')}</div><div id="evl"></div>`}
+function evList(){let l=events.filter(e=>(e.event_date||'').startsWith(month));if(q)l=l.filter(e=>(e.name+' '+e.store).toLowerCase().includes(q.toLowerCase()));if(owner!=='all'&&prof.role==='admin')l=l.filter(e=>e.user_id===owner);
+ if(flt==='np')l=l.filter(e=>!props[e.id]);if(flt==='nm')l=l.filter(e=>!memos[e.id]);if(flt==='ok')l=l.filter(e=>props[e.id]&&memos[e.id]);if(flt==='act')l=l.filter(e=>e.actual_sales!=null);
+ const el=$('#evl');if(el)el.innerHTML=`<div class="mut" style="margin-bottom:10px">${l.length} event · ${l.filter(e=>props[e.id]&&memos[e.id]).length} lengkap</div>`+(l.map(evRow).join('')||'<div class="card mut">Tidak ada event.</div>')}
+function evDetail(id){const e=events.find(x=>x.id===id);if(!e)return;const c=calc(e),P=props[id],M=memos[id],stp=(l,done,sub,act)=>`<div class="it" style="cursor:default"><div class="ic ${done?'okc':''}">${ic(done?'check':'doc')}</div><div class="g"><b>${l}</b><div class="mut">${sub}</div></div><button class="btn s ${done?'l':''}" onclick="${act}">${done?'Edit':'Buat'}</button></div>`;
+ sheet(`<div class="row sp"><button class="ib" onclick="close_()">${ic('left')}</button><b>Detail event</b><span style="width:42px"></span></div>
+ <div class="hero" style="margin-top:14px"><div class="mut2">${esc(e.store||'')}</div><h1>${esc(e.name)}</h1><div class="mut2">${dfmt(e.event_date)}${e.end_date&&e.end_date!==e.event_date?' – '+dshort(e.end_date):''}${e.organizer?'<br>'+esc(e.organizer):''}</div></div>
+ <div class="card" style="margin-top:12px"><div class="row sp"><b>Performa</b><span class="mut">Biaya ${money(c.cost)}</span></div><div class="stat"><div><span>ROAS target</span><b>${x2(c.tr)}x</b></div><div><span>ROAS aktual</span><b>${c.ar==null?'-':x2(c.ar)+'x'}</b></div><div><span>Target sales</span><b>${short(c.t)}</b></div><div><span>CR target</span><b>${x2(c.tc)}%</b></div><div><span>CR aktual</span><b>${c.ac==null?'-':x2(c.ac)+'%'}</b></div><div><span>Actual sales</span><b>${c.a==null?'-':short(c.a)}</b></div></div></div>
+ ${stp('Proposal',P,P?'Diperbarui '+dshort(P.updated_at.slice(0,10)):'Belum dibuat',`wiz('p','${id}')`)}${stp('Memo',M,M?'Diperbarui '+dshort(M.updated_at.slice(0,10)):'Belum dibuat',`wiz('m','${id}')`)}${stp('Actual sales',c.a!=null,c.a!=null?money(c.a):'Belum diisi',`actual('${id}')`)}
+ <div class="row" style="margin-top:14px"><button class="btn g" onclick="printDoc('${id}',1,1)">${ic('dl',16)} Export PDF</button><button class="btn l g" onclick="dupEv('${id}')">${ic('copy',16)} Duplikat</button><button class="btn r" onclick="delEv('${id}')">${ic('trash',16)}</button></div>`)}
+async function dupEv(id){const e=events.find(x=>x.id===id),{error}=await sb.from('events').insert({user_id:e.user_id,name:e.name+' (salinan)',store:e.store,organizer:e.organizer,venue:e.venue,event_date:e.event_date,end_date:e.end_date,compliment_qty:e.compliment_qty,target_sales:e.target_sales});if(error)return toast(error.message);close_();await loadAll();render()}
+function sched(){const[y,m]=smonth.split('-').map(Number),dim=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7,inD=ds=>events.filter(e=>e.event_date<=ds&&(e.end_date||e.event_date)>=ds);let c=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(d=>`<span class="dn">${d}</span>`).join('')+'<span></span>'.repeat(lead);
+ for(let d=1;d<=dim;d++){const ds=`${smonth}-${String(d).padStart(2,'0')}`,dw=new Date(ds+'T12:00:00').getDay();c+=`<button class="${ds===today()?'td':''} ${ds===sday?'sel':''} ${HOL.has(ds)||dw===0?'hl':''}" onclick="sday=sday==='${ds}'?null:'${ds}';render()">${d}${inD(ds).length?'<i></i>':''}</button>`}
+ const run=events.filter(e=>e.event_date<=today()&&(e.end_date||e.event_date)>=today()),up=events.filter(e=>e.event_date>today()).slice(0,8),hn=sday&&(HOLN[sday]||(HOL.has(sday)?'Hari libur':''));
+ return`${hdr('Jadwal','Event berjalan & akan datang')}<div class="card"><div class="row sp" style="margin-bottom:8px"><button class="ib" onclick="shiftS(-1)">${ic('left')}</button><b>${MN[m-1]} ${y}</b><button class="ib" onclick="shiftS(1)">${ic('right')}</button></div><div class="cal">${c}</div></div>
+ ${sday?`<h2>${dfmt(sday)}</h2>${hn?`<div class="card" style="color:var(--bad)">🗓 ${esc(hn)}</div>`:''}${inD(sday).map(evRow).join('')||'<div class="card mut">Tidak ada event.</div>'}`:''}
+ <h2>Sedang berjalan</h2>${run.map(evRow).join('')||'<div class="card mut">Tidak ada.</div>'}<h2>Akan datang</h2>${up.map(evRow).join('')||'<div class="card mut">Tidak ada.</div>'}`}
+function shiftS(d){const[y,m]=smonth.split('-').map(Number),n=new Date(y,m-1+d,1);smonth=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}`;sday=null;render()}
+function me(){const row=(i,t,r,f)=>`<div class="it" onclick="${f}"><div class="ic">${ic(i,18)}</div><div class="g"><b>${t}</b></div>${r}</div>`;
+ return`${hdr('Pengaturan')}<div style="text-align:center;margin-bottom:18px">${av(prof.name,'big')}<h1 style="margin-top:12px">${esc(prof.name)}</h1><div class="mut">${esc(prof.position)}${uEmail?' · '+esc(uEmail):''}</div></div>
+ <div class="card"><label style="margin-top:0">Nama (tampil sebagai pengaju)</label><input id="pn" value="${esc(prof.name)}"><label>Jabatan</label><input id="pj" value="${esc(prof.position)}"><button class="btn w" style="margin-top:14px" onclick="saveProf()">Simpan profil</button></div>
+ ${row('moon','Mode gelap',`<div class="sw ${isDark()?'on':''}"></div>`,'toggleTheme()')}${row('key','Ganti password',ic('right'),'chgPwd()')}${row('help','Pusat bantuan',ic('right'),'helpSheet()')}${row('out','Keluar',ic('right'),"sb.auth.signOut()")}<div class="mut" style="text-align:center;margin-top:18px">FS EVENT GENERATOR · v2.0</div>`}
+async function saveProf(){const r=await sb.from('profiles').update({name:$('#pn').value.trim(),position:$('#pj').value.trim()}).eq('id',prof.id);if(r.error)return toast(r.error.message);prof.name=$('#pn').value.trim();prof.position=$('#pj').value.trim();toast('Profil tersimpan');render()}
+async function chgPwd(){const p=prompt('Password baru (min. 6 karakter):');if(!p)return;const r=await sb.auth.updateUser({password:p});toast(r.error?r.error.message:'Password diperbarui')}
+function helpSheet(){sheet(`${hdr('Pusat bantuan')}<div class="card"><b>Alur kerja</b><p class="mut">1. Buat event → 2. Isi Proposal → 3. Buat Memo (terisi otomatis) → 4. Export PDF → 5. Setelah event, isi Actual sales untuk melihat ROAS & CR.</p><b>Revisi?</b><p class="mut">Buka event, tekan Edit pada Proposal atau Memo. Data event ikut diperbarui otomatis.</p></div><button class="btn l w" onclick="close_()">Tutup</button>`)}
+
+/* ---------- ADMIN ---------- */
+function adminScr(){const E=events,T=E.reduce((a,e)=>a+(+e.target_sales||0),0),A=E.filter(e=>e.actual_sales!=null),act=A.reduce((a,e)=>a+(+e.actual_sales),0),ac=A.reduce((a,e)=>a+(e.compliment_qty||0)*COST,0),
+ full=E.filter(e=>props[e.id]&&memos[e.id]).length,noM=E.filter(e=>props[e.id]&&!memos[e.id]).length,noP=E.length-full-noM,yr=String(new Date().getFullYear()),
+ U=users.map(u=>{const l=E.filter(e=>e.user_id===u.id);return{u,n:l.length,s:l.reduce((a,e)=>a+(+e.actual_sales||0),0)}}).sort((a,b)=>b.s-a.s||b.n-a.n),
+ st={};E.forEach(e=>{const k=e.store||'-';st[k]=st[k]||{n:0,s:0};st[k].n++;st[k].s+=+e.actual_sales||0});const S=Object.entries(st).sort((a,b)=>b[1].s-a[1].s).slice(0,5),
+ hl=HOLL.filter(h=>h.date.slice(0,4)>=yr);
+ return`${hdr('Admin','Pusat kontrol sistem',`<button class="ib" onclick="exportCSV()" title="Export CSV">${ic('dl')}</button>`)}
+ <div class="hero"><div class="mut2">Total actual sales (semua pengguna)</div><div class="big">${money(act)}</div><div class="mut2" style="margin-top:12px">ROAS keseluruhan <b>${ac?x2(act/ac)+'x':'-'}</b> · target ${short(T)}</div></div>
+ <div class="stat"><div><b>${users.length}</b><span>Pengguna</span></div><div><b>${E.length}</b><span>Event</span></div><div><b>${Object.keys(props).length}/${Object.keys(memos).length}</b><span>Proposal/Memo</span></div></div>
+ <h2>Kelengkapan dokumen</h2><div class="card">${donut([{l:'Lengkap',v:full,c:'#34c58a'},{l:'Tanpa memo',v:noM,c:'#ffb347'},{l:'Tanpa proposal',v:noP,c:'#ff5d6c'}],E.length,'event')}</div>
+ <h2>Peringkat pengguna</h2>${U.slice(0,6).map((x,i)=>`<div class="it" style="cursor:default"><div class="ic" style="background:${hue(x.u.name)}">${i+1}</div><div class="g"><b>${esc(x.u.name)}</b><div class="mut">${esc(x.u.position)} · ${x.n} event</div></div><b>${short(x.s)}</b></div>`).join('')}
+ <h2>Top store</h2>${S.map(([k,v])=>`<div class="it" style="cursor:default"><div class="g"><b>${esc(shortStore(k))}</b><div class="mut">${v.n} event</div></div><b>${short(v.s)}</b></div>`).join('')||'<div class="card mut">Belum ada data.</div>'}
+ <h2>Pengguna</h2><div class="card">${users.map(u=>`<div class="row sp" style="margin:8px 0"><div class="row">${av(u.name)}<div><b>${esc(u.name)}</b><div class="mut">${esc(u.position)}</div></div></div><button class="btn s l" onclick="toggleRole('${u.id}','${u.role}')">${u.role}</button></div>`).join('')}</div>
+ <h2>Libur nasional <button class="btn s l" onclick="syncHol(true)">${ic('sync',14)} Sinkron</button></h2><div class="card"><div class="mut">Diperbarui otomatis dari sumber publik setiap hari saat aplikasi dibuka. Terakhir: ${(()=>{try{return localStorage.getItem('holSync')||'belum'}catch(e){return'-'}})()}. Tanggal manual tetap bisa ditambah/dihapus.</div><div class="scroll" style="margin-top:8px">${hl.map(h=>`<div class="row sp" style="margin:6px 0"><span>${dshort(h.date)}<span class="mut"> ${esc(h.name||'')}</span></span><button class="btn s r" onclick="delHol('${h.date}')">×</button></div>`).join('')||'<div class="mut">Belum ada data.</div>'}</div><button class="btn s w l" style="margin-top:10px" onclick="addHol()">+ Tanggal libur manual</button></div>
+ <h2>Store (${stores.length})</h2><div class="card">${stores.map(s=>`<div class="row sp" style="margin:6px 0"><span>${esc(s.name)}</span><button class="btn s r" onclick="delStore(${s.id})">×</button></div>`).join('')}<button class="btn s w l" style="margin-top:10px" onclick="addStore()">+ Store</button></div>`}
+function exportCSV(){const r=[['Event','Pemilik','Store','Mulai','Selesai','Qty compliment','Biaya','Target sales','Actual sales','ROAS target','ROAS aktual','CR target %','CR aktual %','Proposal','Memo']];events.forEach(e=>{const c=calc(e);r.push([e.name,e.profiles?.name||'',e.store,e.event_date,e.end_date||'',e.compliment_qty,c.cost,c.t,e.actual_sales??'',x2(c.tr),c.ar==null?'':x2(c.ar),x2(c.tc),c.ac==null?'':x2(c.ac),props[e.id]?'Ya':'Belum',memos[e.id]?'Ya':'Belum'])});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+r.map(x=>x.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'}));a.download='fs-event-'+today()+'.csv';a.click()}
 async function toggleRole(id,r){if(id===prof.id)return toast('Tidak bisa mengubah role sendiri');await sb.from('profiles').update({role:r==='admin'?'user':'admin'}).eq('id',id);await loadAll();render()}
 async function addStore(){const n=prompt('Nama store:');if(n){await sb.from('stores').insert({name:n.trim()});await loadAll();render()}}
+async function delStore(id){if(confirm('Hapus store?')){await sb.from('stores').delete().eq('id',id);await loadAll();render()}}
 async function addHol(){const d=prompt('Tanggal libur (YYYY-MM-DD):');if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return;const n=prompt('Keterangan (opsional):')||null;const r=await sb.from('holidays').upsert({date:d,name:n});if(r.error)return toast(r.error.message+' — jalankan supabase/update_v2.sql dulu');await loadAll();render()}
 async function delHol(d){await sb.from('holidays').delete().eq('date',d);await loadAll();render()}
-async function delStore(id){if(confirm('Hapus store?')){await sb.from('stores').delete().eq('id',id);await loadAll();render()}}
+/* libur otomatis: sumber publik api-harilibur (nasional + cuti bersama), cache ke database oleh admin */
+async function fetchHol(y){try{const r=await fetch('https://api-harilibur.vercel.app/api?year='+y);if(!r.ok)return null;const j=await r.json();if(!Array.isArray(j))return null;return j.filter(h=>h.holiday_date&&(h.is_national_holiday||/cuti bersama/i.test(h.holiday_name||''))).map(h=>({date:h.holiday_date.split('-').map((p,i)=>i?p.padStart(2,'0'):p).join('-'),name:h.holiday_name}))}catch(e){return null}}
+async function syncHol(manual){const Y=new Date().getFullYear();let n=0,fail=0;for(const y of[Y,Y+1]){const l=await fetchHol(y);if(!l||!l.length){fail++;continue}n+=l.length;l.forEach(h=>{HOL.add(h.date);HOLN[h.date]=h.name});if(prof.role==='admin')await sb.from('holidays').upsert(l,{onConflict:'date'})}
+ if(n)try{localStorage.setItem('holSync',today())}catch(e){}
+ if(prof.role==='admin'&&n)await loadAll();if(manual){toast(n?`Sinkron selesai: ${n} hari libur${fail?' (sebagian tahun belum tersedia)':''}.`:'Sumber libur tidak dapat dijangkau. Data lama tetap dipakai; tambah manual bila perlu.');render()}else if(!$('#sh'))render()}
+function autoHol(){let l='';try{l=localStorage.getItem('holSync')}catch(e){}if(l!==today())syncHol(false)}
 
 /* ---------- WINDOWS ---------- */
 function sheet(h){close_();const d=document.createElement('div');d.className='sheet';d.id='sh';d.onclick=e=>{if(e.target===d)close_()};d.innerHTML=`<div class="win">${h}</div>`;document.body.appendChild(d)}
@@ -129,7 +207,7 @@ function pdefaults(e){return{organizer:e.organizer||'',venue:e.venue||'',complim
 function mdates(e){const ev=e.event_date?new Date(e.event_date+'T12:00:00'):null;return ev?{expected:dfmt(iso(wd(new Date(ev.getTime()+7*864e5),1))),payDate:dfmt(iso(wd(new Date(ev.getTime()-864e5),-1)))}:{expected:'',payDate:''}}
 function recalc(){Object.assign(W.d,mdates(W.e));wrender()}
 function mdefaults(e,p){p=p||{};const ev=e.event_date?new Date(e.event_date+'T12:00:00'):null,ex=ev&&new Date(ev.getTime()+7*864e5),pd=ev&&new Date(ev.getTime()-864e5);
- const cost=(e.compliment_qty||0)*COST;return{title:'Internal Memo Percepatan Pembayaran Event Melalui Cash Advance (CA)',recipient:'Ibu Chrysan Kirana\nFinance Operation Manager\nDi Tempat',menu:p.complimentMenu||'',amount:cost,qty:e.compliment_qty||0,...mdates(e),cityDate:'Bandar Lampung, '+dfmt(today()),sig:[[prof.name,prof.position],['M. Fahrizal','Channel Marketing Mgr'],['Chrysan Kirana','Finance Operation Manager']]}}
+ const cost=(e.compliment_qty||0)*COST;return{title:'Internal Memo Percepatan Pembayaran Event Melalui Cash Advance (CA)',recipient:'Ibu Chrysan Kirana\nFinance Operation Manager\nDi Tempat',menu:p.complimentMenu||'',amount:cost,qty:e.compliment_qty||0,...mdates(e),cityDate:'Bandar Lampung, '+dfmt(today()),sig:[['Beny Fitra Wijaya','Sec Head LM'],['M. Fahrizal','Channel Marketing Mgr'],['Chrysan Kirana','Finance Operation Manager']]}}
 function wiz(k,id){const e=events.find(x=>x.id===id),ex=(k==='p'?props:memos)[id];W={k,id,e,step:0,steps:k==='p'?PSTEPS:MSTEPS,d:ex?ex.data:(k==='p'?pdefaults(e):mdefaults(e,props[id]?.data))};wrender()}
 function wrender(){const{k,e,step,steps,d}=W,[t,fs]=steps[step],last=step===steps.length-1;
  const f=fs.map(([key,l,ty])=>key==='*sales'?salesUI():key==='*menu'?menuUI():key==='*equip'?equipUI():key==='*imgs'?imgUI():key==='*recalc'?`<button class="btn s l" style="margin-top:12px" onclick="recalc()">↻ Hitung ulang tanggal (libur nasional dihitung)</button>`:key==='*sig'?sigUI(4,'Proposed by,Checked by,Approved,Approved'):key==='*msig'?sigUI(3,'Dibuat oleh,Diketahui oleh,Disetujui oleh'):`<label>${l}</label>${ty==='t'?`<textarea oninput="W.d['${key}']=this.value">${esc(d[key])}</textarea>`:`<input ${ty==='n'?'type="number"':''} value="${esc(d[key])}" oninput="W.d['${key}']=${ty==='n'?'+this.value':'this.value'};${key==='complimentQty'?'sumS()':''}">`}`).join('');
