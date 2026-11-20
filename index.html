@@ -52,7 +52,7 @@ const x2=n=>n==null?'-':Number(n).toLocaleString('id-ID',{maximumFractionDigits:
 const toast=m=>alert(m);
 
 /* ---------- AUTH ---------- */
-sb.auth.onAuthStateChange((_,s)=>{s?boot():authView()});
+sb.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT'||!s)authView();else if(ev==='SIGNED_IN'||ev==='INITIAL_SESSION')setTimeout(boot,0)});
 function authView(reg){$('#app').innerHTML=`<div class="logo" style="margin:30px 0 6px"><img src="icons/icon.svg"><div><h1>FS EVENT GENERATOR</h1><div class="mut">Event rapi, proposal cepat, performa terpantau.</div></div></div>
 <div class="card" style="margin-top:24px"><h2 style="margin-top:0">${reg?'Buat akun':'Masuk'}</h2>
 ${reg?`<label>Nama lengkap</label><input id="an"><label>Jabatan</label><input id="aj" value="Local Marketing">`:''}
@@ -63,8 +63,11 @@ async function doAuth(reg){const email=$('#ae').value.trim(),password=$('#ap').v
  if(reg){const name=$('#an').value.trim();if(!name)return toast('Nama wajib diisi');r=await sb.auth.signUp({email,password,options:{data:{name,position:$('#aj').value.trim()||'Local Marketing'}}});if(!r.error&&!r.data.session)toast('Akun dibuat. Cek email untuk konfirmasi, lalu masuk.')}
  else r=await sb.auth.signInWithPassword({email,password});
  if(r.error)toast(r.error.message)}
-async function boot(){const{data:{user}}=await sb.auth.getUser();if(!user)return authView();
- prof=(await sb.from('profiles').select('*').eq('id',user.id).single()).data;await loadAll();render()}
+async function boot(){try{const{data:{user}}=await sb.auth.getUser();if(!user)return authView();
+ let r=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();prof=r.data;
+ if(!prof){const m=user.user_metadata||{},ins=await sb.from('profiles').insert({id:user.id,name:m.name||(user.email||'user').split('@')[0],position:m.position||'Local Marketing'}).select().single();prof=ins.data;if(!prof)throw new Error('Profil tidak ditemukan dan gagal dibuat: '+(ins.error?.message||r.error?.message||'tidak diketahui'))}
+ await loadAll();render()}catch(e){errView(e)}}
+function errView(e){$('#app').innerHTML=`<div class="card" style="margin-top:40px"><h2 style="margin-top:0">Terjadi kendala</h2><p>${esc(e.message||e)}</p><p class="mut">Kirim pesan ini ke admin/pengembang.</p><button class="btn w" onclick="location.reload()">Coba lagi</button><button class="btn l w" style="margin-top:8px" onclick="sb.auth.signOut().then(()=>location.reload())">Keluar</button></div>`}
 async function loadAll(){const[e,p,m,s,h]=await Promise.all([sb.from('events').select('*,profiles(name)').order('event_date'),sb.from('proposals').select('*'),sb.from('memos').select('*'),sb.from('stores').select('*').order('name'),sb.from('holidays').select('*').order('date')]);HOLL=h.data||[];HOL=new Set(HOLL.map(x=>x.date));
  events=e.data||[];props=Object.fromEntries((p.data||[]).map(x=>[x.event_id,x]));memos=Object.fromEntries((m.data||[]).map(x=>[x.event_id,x]));stores=s.data||[];
  if(prof.role==='admin')users=(await sb.from('profiles').select('*').order('created_at')).data||[]}
@@ -170,5 +173,5 @@ async function printDoc(id,wantMemo,wantProp){const e=events.find(x=>x.id===id),
  await Promise.all([...a.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));const pe=a.querySelector('.paper');if(pe){const H=283*96/25.4,h=pe.scrollHeight;if(h>H){pe.style.transform=`scale(${H/h})`;a.style.height=H+'px'}}
  setTimeout(()=>window.print(),300)}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-sb.auth.getSession().then(({data})=>data.session?boot():authView());
+window.addEventListener('error',e=>errView(e.message));
 </script></body></html>
